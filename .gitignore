@@ -1,0 +1,11 @@
+node_modules/
+dist/
+webapp/dist/
+*.tar.gz
+.DS_Store
+.env
+*.local
+# Planning notes are kept out of the repository.
+PLAN.md
+*.plan.md
+notes/
