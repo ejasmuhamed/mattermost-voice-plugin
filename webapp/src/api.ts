@@ -3,7 +3,7 @@
 
 type FileUploadResponse = {file_infos: Array<{id: string}>};
 
-function apiUrl(path: string) {
+export function apiUrl(path: string) {
     // window.basename is set by the webapp when Mattermost runs under a subpath.
     const base = (window as Window & {basename?: string}).basename ?? '';
     return `${base.replace(/\/$/, '')}/api/v4${path}`;

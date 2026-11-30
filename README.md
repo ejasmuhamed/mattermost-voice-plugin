@@ -4,6 +4,8 @@ A Mattermost plugin that adds voice messages to the Mattermost **web app** and *
 
 The plugin adds a microphone button to the message composer. You record, pause, resume, delete, then either **send** the voice message straight away or **add it to your message**, where it waits with your other attachments until you add text and send.
 
+It also plays audio attachments inline, like the mobile app: instead of a file card, each audio file in a post shows a player with play/pause, a progress bar, the time, a speed button and download.
+
 A voice message is a normal `.m4a` file attachment, in the same format the [Mattersync](https://github.com/ejasmuhamed/mattersync) mobile app records. It plays in every Mattermost client without changes, and voice messages from the mobile app and from this plugin look the same.
 
 The plugin is web only: it has no server part, so it works on Team Edition and needs no server configuration.
@@ -59,7 +61,7 @@ You can set **Enable Plugin Uploads** back to **false** afterwards. Installed pl
 With `mmctl` the same install is:
 
 ```bash
-mmctl plugin add mattersync-voice-0.1.0.tar.gz
+mmctl plugin add mattersync-voice-0.2.0.tar.gz
 mmctl plugin enable mattersync-voice
 ```
 
@@ -77,6 +79,18 @@ Recordings shorter than one second can't be sent: the plugin asks you to record 
 
 The button works in the channel composer, in threads, and when editing a post. When editing, the recording can only be added to the post, not sent on its own.
 
+### Playing voice messages
+
+Every audio attachment the browser can play (voice messages and any other audio file) shows a player under the post's text, in the channel, in threads and in search results:
+
+- **Play/pause.** Only one file plays at a time: starting one pauses the other.
+- **Progress bar.** Click or drag to jump; with the keyboard, the arrow keys jump 5 seconds.
+- **Time.** The length before playing, then the position.
+- **Speed.** A click switches between 1× and your preferred speed (2× until you pick another). Right-click or hold the button to choose 1×, 1.25×, 1.5×, 1.75× or 2×; a faster speed you choose becomes the preferred one, remembered in that browser.
+- **Download.**
+
+Opening an audio file from the Files panel or search shows the same player in the preview window.
+
 ## Limitations
 
 - **The button sits in the formatting bar.** The plugin API (`registerPostEditorActionComponent`) puts plugin buttons in the formatting bar, so the microphone is hidden while the formatting bar is hidden. Select **Aa** in the composer to show it again.
@@ -84,6 +98,8 @@ The button works in the channel composer, in threads, and when editing a post. W
 - **Switching channel or thread deletes the recording in progress**, as leaving the channel screen does in the mobile app. That way a recording never goes to a channel you're no longer looking at.
 - **File attachments must be on.** If file attachments are turned off, the button is disabled with an explanation.
 - **One recording at a time.** While one composer is recording (for example in a thread), the other composers' buttons are disabled.
+- **The player replaces the file card with CSS.** The plugin API can add a component under a post's text (`registerPostMessageAttachmentComponent`) but can't change how attachments are drawn. So the plugin hides the webapp's own card for each file it plays, matched by the card's download link inside the same post. If a future webapp changes that markup, the card shows again next to the player; nothing else breaks.
+- **With file downloads turned off, audio keeps the file card.** The card then has no download link to match, so the plugin doesn't add a player to the post. Opening the card still shows the plugin's player in the preview window.
 
 ## Build from source
 
@@ -117,7 +133,10 @@ webapp/src/
   recorder.ts                Microphone capture and AAC/MP4 encoding (WebCodecs or MediaRecorder)
   api.ts                     Send now: upload the file, then create the post
   composer.ts                Add to message: hand the file to the composer
-  components/                The microphone button and the recording bar
+  audio.ts                   Which attachments get a player; one-at-a-time playback; speeds
+  file_cards.ts              Hides the file card of attachments that show a player
+  store.ts                   Reads posts and files from the webapp's store
+  components/                The microphone button, the recording bar, the audio player
   styles.ts                  Styles, using the webapp's theme variables
 ```
 
