@@ -49,7 +49,7 @@ The plugin always records from a 44.1 kHz mono audio graph, so the output follow
 
 You need a System Admin account on the Mattermost server. These steps use Mattermost 10.
 
-1. Download `mattersync-voice-<version>.tar.gz` from the [releases page](https://github.com/ejasmuhamed/mattersync-voice-plugin/releases), or build it yourself (see below).
+1. Download `mattersync-voice-<version>.tar.gz` from the [releases page](https://github.com/ejasmuhamed/mattermost-voice-plugin/releases), or build it yourself (see below).
 2. In Mattermost, open **System Console → Plugins → Plugin Management**.
 3. Set **Enable Plugin Uploads** to **true** and select **Save**. If the setting is greyed out, set `PluginSettings.EnableUploads` to `true` in the server's `config.json` (or the `MM_PLUGINSETTINGS_ENABLEUPLOADS=true` environment variable) and restart the server.
 4. Under **Upload Plugin**, select **Choose File**, pick the `.tar.gz`, and select **Upload**.
